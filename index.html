@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vivek Acupressure Natural Health Care</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800&amp;family=Manrope:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;500;600&amp;family=Noto+Serif+Devanagari:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   1. THEME COLORS (rang yahin se badlo) - light + dark mode
+   ========================================================= */
+:root{
+  --bg:#e9f1ed; --ink:#10261f; --mut:#51665d; --acc:#1d7a5f; --acc2:#0f3d33; --gold:#b99352;
+  --glass:rgba(255,255,255,.42); --edge:rgba(255,255,255,.75); --shade:0 14px 44px rgba(16,60,48,.14);
+  --blob1:#8fd3b8; --blob2:#e6cf9c; --blob3:#9cc3e6;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0b1613;--ink:#e8f1ed;--mut:#9db3a9;--acc:#4fc7a0;--acc2:#bfe9d8;--gold:#d8b878;
+  --glass:rgba(255,255,255,.07);--edge:rgba(255,255,255,.18);--shade:0 14px 44px rgba(0,0,0,.45);--blob1:#17614c;--blob2:#6b5424;--blob3:#1d4468}
+}
+:root[data-theme="dark"]{--bg:#0b1613;--ink:#e8f1ed;--mut:#9db3a9;--acc:#4fc7a0;--acc2:#bfe9d8;--gold:#d8b878;
+  --glass:rgba(255,255,255,.07);--edge:rgba(255,255,255,.18);--shade:0 14px 44px rgba(0,0,0,.45);--blob1:#17614c;--blob2:#6b5424;--blob3:#1d4468}
+
+/* =========================================================
+   2. BASE STYLES (poore page ka font, background, spacing)
+   ========================================================= */
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Manrope,'Noto Sans Devanagari',system-ui,sans-serif;overflow-x:hidden}
+/* Peeche ke rangeen blobs - glass effect inhi par blur hota hai */
+body::before{content:"";position:fixed;inset:0;z-index:-1;
+  background:radial-gradient(40vmax 40vmax at 12% 8%,var(--blob1),transparent 60%),
+  radial-gradient(36vmax 36vmax at 92% 30%,var(--blob2),transparent 60%),
+  radial-gradient(44vmax 44vmax at 30% 95%,var(--blob3),transparent 60%)}
+h1,h2,h3{font-family:Fraunces,'Noto Serif Devanagari',Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+section{max-width:1080px;margin:0 auto;padding:72px 20px 8px}
+h2{font-size:clamp(28px,4vw,38px);margin-bottom:8px}
+.sub{color:var(--mut);margin:0 0 28px;max-width:56ch}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+/* =========================================================
+   3. LIQUID GLASS (har glass card/button yahi class use karta hai)
+   ========================================================= */
+.glass{background:var(--glass);backdrop-filter:blur(24px) saturate(190%);-webkit-backdrop-filter:blur(24px) saturate(190%);
+  border:1px solid var(--edge);box-shadow:var(--shade),inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12);border-radius:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:99px;font:600 15px Manrope,'Noto Sans Devanagari',sans-serif;text-decoration:none;border:0;cursor:pointer;color:var(--ink);transition:transform .35s cubic-bezier(.34,1.56,.5,1)}
+.btn:hover{transform:scale(1.05)} .btn:active{transform:scale(.96)}
+.btn.main{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border:0}
+.btn.sm{padding:7px 14px;font-size:13px}
+
+/* =========================================================
+   4. TOP NAVIGATION BAR (upar floating glass menu)
+   ========================================================= */
+nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:20;max-width:1080px;margin:10px auto 0;padding:10px 14px 10px 20px;display:flex;align-items:center;gap:14px;border-radius:99px;width:calc(100% - 28px);box-sizing:border-box}
+nav b{font:600 18px Fraunces,serif;margin-right:auto;white-space:nowrap}
+nav a.l{text-decoration:none;font-size:14px;font-weight:500;padding:6px 12px;border-radius:99px;color:var(--mut);transition:.3s}
+nav a.l:hover{color:var(--ink);background:rgba(255,255,255,.35)}
+.links{display:flex;gap:2px}
+@media(max-width:700px){nav{flex-wrap:wrap;border-radius:28px;padding:12px 16px}nav b{flex:1 1 55%;line-height:1.2}.links{order:3;width:100%;overflow-x:auto;white-space:nowrap}}
+
+/* =========================================================
+   5. HERO / BANNER (sabse upar bada section + clinic ki photo)
+   ========================================================= */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding-top:56px}
+.hero h1{font-size:clamp(34px,5.4vw,60px);margin-bottom:16px}
+.hero p{color:var(--mut);font-size:18px;max-width:46ch;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.stat{padding:14px 20px;border-radius:20px}
+.stat b{display:block;font:600 26px Fraunces,serif;color:var(--acc)}
+.stat span{font-size:13px;color:var(--mut)}
+.banner{position:relative;aspect-ratio:4/5;padding:10px;overflow:hidden}
+.banner .pic{width:100%;height:100%;border-radius:18px;background:linear-gradient(160deg,var(--acc),var(--acc2));display:grid;place-items:center;color:#fff;font:500 18px Fraunces,serif;text-align:center;overflow:hidden}
+.banner img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.banner{aspect-ratio:4/3}}
+
+/* =========================================================
+   6. ABOUT SECTION (clinic ke baare mein + 3 khaas baatein)
+   ========================================================= */
+.about{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.about div{padding:24px}
+.about h3{font-size:20px;margin-bottom:6px}
+.about p{margin:0;color:var(--mut);font-size:15px}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+
+/* =========================================================
+   7. SPECIALISTS (doctor cards - add / photo badlo / hatao)
+   ========================================================= */
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.doc{padding:14px 14px 20px;text-align:center}
+.doc .ph{aspect-ratio:1;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,var(--gold),var(--acc));display:grid;place-items:center;color:#fff;font:600 44px Fraunces,serif;margin-bottom:14px}
+.doc .ph img{width:100%;height:100%;object-fit:cover}
+.doc h3{font-size:19px} .doc p{margin:2px 0 10px;color:var(--mut);font-size:14px}
+.ed{display:none} body.edit .ed{display:flex}
+.row{gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.add{padding:18px;display:none;flex-direction:column;gap:10px;justify-content:center}
+body.edit .add{display:flex}
+.add input{padding:10px 14px;border-radius:14px;border:1px solid var(--edge);background:rgba(255,255,255,.35);color:var(--ink);font:inherit;width:100%;box-sizing:border-box}
+.add input::placeholder{color:var(--mut)}
+
+/* =========================================================
+   8. CLINICS + SCHEDULE (tabs, liquid lens, hafte ka time table)
+   ========================================================= */
+.tabs{position:relative;display:inline-flex;padding:5px;border-radius:99px;margin-bottom:22px}
+.tabs button{position:relative;z-index:1;border:0;background:none;padding:10px 22px;border-radius:99px;font:600 15px Manrope,sans-serif;color:var(--mut);cursor:pointer;transition:color .3s}
+.tabs button.on{color:var(--ink)}
+/* Ye "lens" tab ke neeche sarakta hai - Apple liquid glass jaisa stretch hota hai */
+.lens{position:absolute;top:5px;bottom:5px;left:5px;border-radius:99px;background:rgba(255,255,255,.55);backdrop-filter:blur(8px) saturate(220%);-webkit-backdrop-filter:blur(8px) saturate(220%);
+  box-shadow:0 6px 18px rgba(16,60,48,.18),inset 0 1.5px 0 rgba(255,255,255,.9),inset 0 -2px 6px rgba(255,255,255,.25);
+  transition:left .55s cubic-bezier(.34,1.45,.5,1),width .55s cubic-bezier(.34,1.45,.5,1),transform .35s cubic-bezier(.34,1.56,.5,1)}
+.lens.squash{transform:scale(1.14,.9)}
+.panel{display:none;grid-template-columns:1fr 1fr;gap:16px}
+.panel.on{display:grid;animation:pop .5s cubic-bezier(.34,1.4,.5,1)}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.info{padding:26px}
+.info h3{font-size:24px;margin-bottom:6px} .info p{color:var(--mut);margin:0 0 16px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;font-size:13px;font-weight:600;background:rgba(255,255,255,.4)}
+.badge i{width:9px;height:9px;border-radius:50%;background:#e0a100}
+.badge.open i{background:#22b573;box-shadow:0 0 0 4px rgba(34,181,115,.25)} .badge.shut i{background:#d9534f}
+.week{padding:10px;display:grid;gap:4px;align-content:start}
+.day{display:flex;justify-content:space-between;padding:11px 16px;border-radius:16px;font-size:15px}
+.day span:last-child{color:var(--mut)}
+.day.today{background:rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.8);font-weight:600}
+.day.today span:last-child{color:var(--acc)}
+.day.closed span:last-child{color:#d9534f;font-weight:600}
+@media(max-width:760px){.panel.on{grid-template-columns:1fr}}
+
+/* =========================================================
+   9. CONTACT + FOOTER (call buttons aur address)
+   ========================================================= */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.contact .glass{padding:22px}
+.contact h3{font-size:19px;margin-bottom:6px} .contact p{margin:0 0 12px;color:var(--mut);font-size:15px}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:56px 20px 110px}
+
+/* =========================================================
+   10. EDIT MODE BUTTON (neeche floating) + toast message
+   ========================================================= */
+#editBtn{position:fixed;right:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:30;border-radius:99px;padding:13px 22px;border:1px solid var(--edge);cursor:pointer;font:600 15px Manrope,sans-serif;color:var(--ink);transition:transform .35s cubic-bezier(.34,1.56,.5,1)}
+#editBtn:hover{transform:scale(1.06)} body.edit #editBtn{background:var(--acc);color:#fff}
+#saveBtn{position:fixed;left:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:30;border-radius:99px;padding:13px 22px;border:0;cursor:pointer;font:600 15px Manrope,sans-serif;background:var(--acc);color:#fff;box-shadow:var(--shade)}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);opacity:0;padding:10px 20px;border-radius:99px;z-index:40;font-size:14px;transition:.4s;pointer-events:none}
+#toast.show{opacity:1;transform:translateX(-50%)}
+/* =========================================================
+   11. VIDEO, LOCATION, MEDICINE (naye sections ki styling)
+   ========================================================= */
+.vid{margin-top:22px;padding:14px;display:none}
+.vid.has,body.edit .vid{display:block}
+.vid video{width:100%;border-radius:18px;display:block;max-height:70vh;background:#000}
+.vid input{width:100%;box-sizing:border-box;padding:10px 14px;border-radius:14px;border:1px solid var(--edge);background:rgba(255,255,255,.35);color:var(--ink);font:inherit}
+.panel .loc{grid-column:1/-1}
+/* Medicine alag view: #medicine par sirf ye section dikhta hai, baaki sab chhup jaata hai */
+.view{display:none}
+.view.on{display:block}
+body.sv section:not(.on),body.sv footer{display:none}
+body.sv nav .links,body.sv nav .callbtn{display:none}
+nav .homebtn{display:none} body.sv nav .homebtn{display:inline-flex}
+.meds{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.med{padding:14px 14px 20px}
+.med .mp{aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,var(--acc),var(--acc2));display:grid;place-items:center;color:#fff;margin-bottom:14px}
+.med .mp img{width:100%;height:100%;object-fit:cover}
+.med h3{font-size:21px;margin-bottom:8px}
+.med dl{margin:0;display:grid;gap:10px}
+.med dt{font-weight:600;color:var(--acc);font-size:13px}
+.med dd{margin:0;font-size:15px}
+@media(max-width:640px){nav b{font-size:15px}}
+/* =========================================================
+   12. PREMIUM TOUCHES + NAYE SECTIONS (tab blue, chips, video, notice)
+   ========================================================= */
+:root{--blue:#1d5fd8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--blue:#7db4ff}}
+:root[data-theme="dark"]{--blue:#7db4ff}
+.tabs button.on{color:var(--blue)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+section{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+h2::after{content:"";display:block;width:56px;height:3px;border-radius:3px;margin-top:10px;background:linear-gradient(90deg,var(--gold),transparent)}
+nav b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:linear-gradient(135deg,var(--gold),var(--acc))}
+.banner{box-shadow:var(--shade),0 0 0 1px rgba(185,147,82,.5),inset 0 1.5px 0 rgba(255,255,255,.55)}
+.stat b{background:linear-gradient(135deg,var(--gold),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.exp{display:inline-block;margin:0 0 10px;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:600;color:var(--gold);background:rgba(185,147,82,.14)}
+#alert{padding:20px 20px 0}
+.note{padding:20px 22px;margin-bottom:12px;border-left:4px solid var(--gold)}
+.note h3{font-size:19px;margin-bottom:4px} .note p{margin:0;color:var(--mut)} .note small{color:var(--gold);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.chip{padding:9px 16px;border-radius:99px;font-size:15px;font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.chip button{display:none;border:0;background:none;color:var(--mut);cursor:pointer;font-size:17px;padding:0}
+body.edit .chip button{display:inline}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.vcard{padding:14px}
+.vcard video{width:100%;border-radius:16px;display:block;background:#000}
+.vcard p{margin:12px 4px 4px;color:var(--mut);font-size:15px}
+.vlink{padding:26px;text-align:center}
+.mh{font-size:22px;margin:34px 0 14px}
+#vids.empty{display:none} body.edit:not(.sv) #vids.empty{display:block}
+.add{margin-top:16px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* =========================================================
+   13. FIXES v2: speed, hide-on-scroll nav, tap highlight, specialists, illness box
+   ========================================================= */
+*{-webkit-tap-highlight-color:transparent}
+a,button{touch-action:manipulation}
+.tabs button,.quick a,nav a{user-select:none;-webkit-user-select:none}
+.tabs button:focus,.tabs button:focus-visible{outline:none}
+:root{--glass2:rgba(255,255,255,.58)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass2:rgba(255,255,255,.09)}}
+:root[data-theme="dark"]{--glass2:rgba(255,255,255,.09)}
+/* SPEED: halka blur, chhote cards par blur nahi, animation kam */
+.glass{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 20px rgba(16,60,48,.10),inset 0 1px 0 rgba(255,255,255,.5)}
+.chip,.note,.vcard,.med,.doc,.about div,.contact .glass,.stat,.day,.quick,.illbox,.info,.week,.add,.vlink{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--glass2)}
+.lens{backdrop-filter:none;-webkit-backdrop-filter:none}
+body::before{transform:translateZ(0)}
+section{animation:none}
+section:not(#home):not(#alert){content-visibility:auto;contain-intrinsic-size:auto 560px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:700px){.glass{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}}
+/* NAV: 4 option + More (usi line me scroll), neeche scroll = chhupe, upar = dikhe */
+nav{transition:transform .35s ease,opacity .3s ease;will-change:transform;gap:8px}
+nav.hide{transform:translateY(calc(-100% - 90px));opacity:0;pointer-events:none}
+nav b{display:none} body.sv nav b{display:block;margin-right:auto}
+nav .links{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;justify-content:safe center;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch;order:0;width:auto}
+nav .links::-webkit-scrollbar{display:none}
+nav .links .l{flex:none;white-space:nowrap;border:0;background:none;font:500 14px Manrope,'Noto Sans Devanagari',sans-serif;padding:8px 12px;border-radius:99px;color:var(--ink);text-decoration:none;cursor:pointer}
+nav .links .l:active{background:rgba(255,255,255,.45)}
+nav .links .more{color:var(--acc);font-weight:700}
+.extra{display:inline-flex;gap:2px;flex:none}.extra[hidden]{display:none}
+@media(max-width:700px){
+  nav{flex-wrap:nowrap;border-radius:99px;padding:6px;gap:4px;width:calc(100% - 20px)}
+  nav .links{justify-content:space-between}
+  nav .links .l{flex:1 1 auto;text-align:center;font-size:12px;padding:9px 5px}
+}
+/* Home button (alag page me) kinare se bahar na jaye */
+nav .homebtn{flex:none}
+body.sv nav .homebtn{order:-1}
+body.sv nav b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:0;font-size:15px}
+.brand{font:800 clamp(25px,5vw,40px)/1.15 Fraunces,'Noto Serif Devanagari',serif;letter-spacing:-.3px;margin:0 0 18px;color:var(--acc);background:linear-gradient(90deg,var(--acc2),var(--acc) 55%,var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#login{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;width:min(92vw,380px);box-sizing:border-box;padding:22px;display:grid;gap:10px;background:var(--bg);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#login[hidden]{display:none}
+#login h3{font-size:22px} #login p{margin:0;color:var(--mut);font-size:14px}
+#login input{padding:11px 14px;border-radius:14px;border:1px solid var(--edge);background:rgba(255,255,255,.5);color:var(--ink);font:inherit;width:100%;box-sizing:border-box}
+#lErr{color:#d9534f}
+/* SPECIALISTS: bada aur khaas */
+.docs{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px}
+.doc{padding:18px 18px 24px;border:1.5px solid rgba(185,147,82,.6)}
+.doc .ph{aspect-ratio:4/5;font-size:72px;border-radius:22px;box-shadow:0 0 0 3px rgba(185,147,82,.35)}
+.doc h3{font-size:24px;margin-bottom:2px} .doc p{font-size:15px;font-weight:600;color:var(--acc)}
+#team h2{font-size:clamp(30px,4.6vw,44px)}
+/* BIMARI BOX: ek box ke andar sab */
+.illbox{padding:20px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0}
+.chip{border-radius:12px;padding:11px 14px;font-size:14.5px;justify-content:space-between;border:1px solid var(--edge);background:rgba(255,255,255,.3)}
+@media(max-width:480px){.chips{grid-template-columns:1fr 1fr}.chip{font-size:14px;padding:10px 12px}}
+
+/* v5: photo thoda chhota, heading chhoti, crystal-clear liquid lens */
+.doc .ph{width:88%;margin:0 auto 14px}
+.hero h1{font-size:clamp(28px,4.4vw,46px)}
+.tabs.glass{backdrop-filter:blur(3px) saturate(160%);-webkit-backdrop-filter:blur(3px) saturate(160%)}
+.lens{box-sizing:border-box;background:linear-gradient(160deg,rgba(255,255,255,.38),rgba(255,255,255,.05) 55%,rgba(255,255,255,.22));border:1px solid rgba(255,255,255,.8);
+  backdrop-filter:saturate(180%) brightness(1.08) contrast(1.03);-webkit-backdrop-filter:saturate(180%) brightness(1.08) contrast(1.03);
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.95),inset 0 -1.5px 1px rgba(255,255,255,.4),inset 0 0 14px rgba(255,255,255,.28),0 4px 14px rgba(16,60,48,.14)}
+</style>
+</head>
+<body>
+
+<!-- ===== 4. NAVIGATION BAR ===== -->
+<nav class="glass" id="topnav">
+  <b>Vivek Acupressure Natural Health Care</b>
+  <div class="links" id="links">
+    <a class="l" href="#team">Specialists</a>
+    <a class="l" href="#visit">Clinics</a>
+    <a class="l" href="#medicine">Special Medicine</a>
+    <a class="l" href="#notifications">Notifications</a>
+  </div>
+  <a class="btn main sm homebtn" href="#home">होम</a>
+</nav>
+
+<!-- ===== NOTICE BANNER: sabse upar ताज़ा सूचना (clinic band etc.) ===== -->
+<section id="alert" hidden=""></section>
+
+<!-- ===== 5. HERO / BANNER ===== -->
+<section class="hero" id="home">
+  <div>
+    <div class="brand">Vivek Acupressure Natural Health Care</div>
+    <h1>Holistic healing, the natural way.</h1>
+    <p>विवेक एक्यूप्रेशर और आयुर्वेदिक थेरेपी से पुरानी और रोज़मर्रा की स्वास्थ्य समस्याओं में देखभाल, सलेमपुर की हमारी क्लिनिकों में।</p>
+    <div class="stats">
+      <div class="stat glass"><b>8+</b><span>वर्षों का अनुभव</span></div>
+      <div class="stat glass"><b>5000+</b><span>मरीज़ों का इलाज</span></div>
+    </div>
+  </div>
+  <!-- Banner photo: Edit mode on karke photo badlo ya hatao -->
+  <div>
+    <div class="banner glass"><div class="pic" id="heroPic"></div></div>
+    <div class="ed row">
+      <button class="btn glass sm" id="heroChange">बैनर फोटो बदलें</button>
+      <button class="btn glass sm" id="heroRemove">फोटो हटाएँ</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7. SPECIALISTS (editable) ===== -->
+<section id="team">
+  <h2>Meet our specialists</h2>
+  <p class="sub">Experienced practitioners who will guide your treatment from the first visit.</p>
+  <div class="docs" id="docs"></div>
+</section>
+
+<!-- ===== 6. ABOUT ===== -->
+<section id="about">
+  <h2>About our clinic</h2>
+  <p class="sub">विवेक एक्यूप्रेशर नेचुरल हेल्थ केयर में पारंपरिक एक्यूप्रेशर, आयुर्वेदिक थेरेपी और प्राकृतिक उपचार एक साथ मिलते हैं। हमारे यहाँ हर बीमारी का इलाज जड़ से किया जाता है।</p>
+  <div class="about">
+    <div class="glass"><h3>Root-cause approach</h3><p>हम सिर्फ़ लक्षण नहीं, पूरे शरीर को समझकर उपचार की योजना बनाते हैं।</p></div>
+    <div class="glass"><h3>Natural therapy</h3><p>हाथों से एक्यूप्रेशर और आयुर्वेदिक व प्राकृतिक तरीकों से उपचार।</p></div>
+    <div class="glass"><h3>Experienced hands</h3><p>हमारे विशेषज्ञों को 8 वर्षों से अधिक का अनुभव है और वे हज़ारों मरीज़ों की सेवा कर चुके हैं।</p></div>
+  </div>
+</section>
+
+
+<!-- ===== 8. CLINICS + SCHEDULE ===== -->
+<section id="visit">
+  <h2>Clinics and timings</h2>
+  <p class="sub">Salempur clinic is closed only on Thursday and open all other days.</p>
+  <div class="tabs glass" id="tabs">
+    <i class="lens"></i>
+    <button class="on" data-t="sal">Salempur</button>
+    <button data-t="bha">Bhatpar Rani</button>
+  </div>
+
+  <!-- Salempur panel -->
+  <div class="panel on" id="p-sal">
+    <div class="info glass">
+      <h3>Salempur Clinic</h3>
+      <p>Near Kotwali, Salempur, Deoria, Uttar Pradesh 274001</p>
+      <span class="badge" id="status"><i></i><em>Checking…</em></span>
+      <div class="cta" style="margin-top:20px"><a class="btn main sm" href="tel:+916386491513">Call to book</a></div>
+    </div>
+    <div class="week glass" id="week"></div>
+    <!-- Salempur LOCATION card -->
+    <div class="info loc glass">
+      <h3>Location</h3>
+      <p>Near Kotwali, Salempur, Deoria, Uttar Pradesh 274001</p>
+      <a class="btn main sm" target="_blank" rel="noopener" href="https://maps.app.goo.gl/aiUhRcB9L9f8bfPR9">Open in Google Maps</a>
+    </div>
+  </div>
+
+  <!-- Bhatpar Rani panel -->
+  <div class="panel" id="p-bha">
+    <div class="info glass">
+      <h3>Bhatpar Rani Clinic</h3>
+      <p>Near Global Computer Institute, Belpar Dhala, Bhatpar Rani, Deoria, Uttar Pradesh</p>
+      <span class="badge"><i></i><em>Call to confirm timing</em></span>
+      <div class="cta" style="margin-top:20px"><a class="btn main sm" href="tel:+916386491513">Call 63864 91513</a><a class="btn glass sm" href="tel:+917379855344">Call 73798 55344</a></div>
+    </div>
+    <div class="info glass"><h3>Before you visit</h3><p>Timings here change, so please phone first. We will confirm the day and the practitioner available.</p></div>
+    <!-- Bhatpar Rani LOCATION card -->
+    <div class="info loc glass">
+      <h3>Location</h3>
+      <p>Near Global Computer Institute, Belpar Dhala, Bhatpar Rani, Deoria, Uttar Pradesh</p>
+      <a class="btn main sm" target="_blank" rel="noopener" href="https://maps.app.goo.gl/82u2d1hq3Yctz2WG6">Open in Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 9. CONTACT ===== -->
+<section id="contact">
+  <h2>संपर्क करें</h2>
+  <p class="sub">अपॉइंटमेंट के लिए किसी भी नंबर पर कॉल करें।</p>
+  <div class="contact">
+    <div class="glass"><h3>डॉ. अशोक कुशवाहा</h3><p>+91 63864 91513</p><a class="btn main sm" href="tel:+916386491513">कॉल करें</a></div>
+    <div class="glass"><h3>डॉ. उमरावती देवी</h3><p>+91 73798 55344</p><a class="btn main sm" href="tel:+917379855344">कॉल करें</a></div>
+  </div>
+</section>
+
+<!-- ===== CARE: हमारे विशेषज्ञ किन बीमारियों में (edit me naya naam jod / hata sakte ho) ===== -->
+<section id="care">
+  <h2>इन बीमारियों के विशेषज्ञ</h2>
+  <p class="sub">हमारे यहाँ इन सभी बीमारियों का इलाज सिर्फ़ लक्षणों को दबाकर नहीं, बल्कि जड़ से किया जाता है, ताकि राहत स्थायी रहे। अपनी समस्या पर परामर्श के लिए क्लिनिक पर कॉल करें।</p>
+  <div class="illbox glass"><div class="chips" id="chips"></div></div>
+  <div class="add glass" id="iadd"><input id="iIn" placeholder="नई बीमारी का नाम"><button class="btn main sm" id="iBtn">बीमारी जोड़ें</button></div>
+</section>
+
+<!-- ===== VIDEOS: 2 video upar, baaki "और वीडियो" me, har video ka vivaran ===== -->
+<section id="vids">
+  <h2>वीडियो</h2>
+  <p class="sub">हमारी क्लिनिक और उपचार के बारे में वीडियो।</p>
+  <div class="vgrid" id="vtop"></div>
+  <div id="vmoreWrap" hidden=""><h3 class="mh">और वीडियो</h3><div class="vgrid" id="vmore"></div></div>
+  <div class="add glass" id="vadd">
+    <button class="btn glass sm" id="vUp">वीडियो फ़ाइल चुनें (अधिकतम 20 MB)</button>
+    <input id="vLink" type="url" placeholder="या वीडियो लिंक (YouTube / Facebook)">
+    <input id="vDesc" placeholder="वीडियो का विवरण">
+    <button class="btn main sm" id="vAdd">वीडियो जोड़ें</button>
+  </div>
+</section>
+
+<!-- ===== 11. SPECIAL MEDICINE: alag view (#medicine), sirf Hindi me ===== -->
+<section id="meds" class="view">
+  <h2>विशेष दवाइयाँ</h2>
+  <p class="sub">हमारी क्लिनिक की दवाइयों की जानकारी: दवा किस काम की है, कब खानी है और कितनी मात्रा में। कोई भी दवा शुरू करने से पहले डॉक्टर से सलाह ज़रूर लें।</p>
+  <div class="meds" id="meds-grid"></div>
+</section>
+
+<!-- ===== NOTIFICATIONS: alag page (#notifications). Owner "सूचना भेजें" dabake sabko dikhata hai ===== -->
+<section id="notes" class="view">
+  <h2>सूचनाएँ</h2>
+  <p class="sub">क्लिनिक की ताज़ा जानकारी और बंद रहने की सूचना यहाँ दिखती है।</p>
+  <div class="add glass" id="nadd">
+    <input id="nTitle" placeholder="सूचना का शीर्षक (जैसे: आज क्लिनिक बंद रहेगी)">
+    <input id="nMsg" placeholder="संदेश">
+    <input id="nUntil" type="date" title="इस तारीख तक दिखाएँ (वैकल्पिक)">
+    <button class="btn main sm" id="nSend">सूचना भेजें</button>
+  </div>
+  <div id="nlist"></div>
+  <p class="sub" id="nEmpty">अभी कोई सूचना नहीं है।</p>
+</section>
+
+<footer>© 2026 विवेक एक्यूप्रेशर नेचुरल हेल्थ केयर, सलेमपुर<br><button id="adminLink" aria-label="Admin" style="display:block;margin:6px auto 0;width:96px;height:44px;opacity:0;border:0;background:none;padding:0;cursor:default"></button></footer>
+
+<!-- ===== 10. EDIT BUTTON + TOAST ===== -->
+<!-- Ye dono button sirf OWNER ko dikhte hain (baaki visitors ko nahi) -->
+<button id="editBtn" class="glass" hidden="">पेज बदलें</button>
+<button id="saveBtn" hidden="">सेव और पब्लिश करें</button>
+<div id="login" class="glass" hidden>
+  <h3>Admin login</h3>
+  <p>सिर्फ़ मालिक के लिए। GitHub token और repository का नाम डालें।</p>
+  <input id="lRepo" placeholder="Repository (जैसे: username/repo-name)" autocapitalize="off" autocomplete="off">
+  <input id="lTok" type="password" placeholder="GitHub token" autocomplete="off">
+  <div class="cta"><button class="btn main sm" id="lGo">Login</button><button class="btn glass sm" id="lX">रद्द करें</button></div>
+  <small id="lErr"></small>
+</div>
+<div id="toast" class="glass"></div>
+<input type="file" id="file" accept="image/*" hidden="">
+<input type="file" id="vfile" accept="video/*" hidden="">
+
+<!-- BACKEND DATA: specialists + banner photo ka data yahin JSON me save hota hai. Save karne par ye block update hoke page dobara publish hota hai. -->
+<script type="application/json" id="state">{"vv_hero":null,"vv_vids":[],"vv_notes":[],"vv_ill":["किडनी स्टोन","लिवर फैटी","बीपी (उच्च रक्तचाप)","शुगर (मधुमेह)","गठिया","अस्थमा","सर्वाइकल","माइग्रेन","पर्सनल प्रॉब्लम","स्किन एलर्जी","मोटापा","बुखार","खाँसी","डिप्रेशन","स्मृति रोग","गैस","कब्ज़","यूटरस सिस्ट"],"vv_meds":[],"vv_docs":[{"name":"Dr. Ashok Kushwaha","role":"Senior Acupressure Practitioner","phone":"6386491513","photo":null},{"name":"Dr. Umarawati Devi","role":"Holistic Health Expert","phone":"7379855344","photo":null}]}</script>
+
+<script>
+/* =========================================================
+   A. HELPERS: chhote kaam (storage, toast, photo resize)
+   ========================================================= */
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
+// ---- BACKEND: data page ke andar JSON me rehta hai, sabko dikhta hai ----
+let state = JSON.parse($('#state').textContent);
+try { const c = localStorage.getItem('vv_cache'); if (c) state = JSON.parse(c); } catch(e){}
+const cacheState = () => { try { localStorage.setItem('vv_cache', JSON.stringify(state)); } catch(e){} };
+let canEdit = false, dirty = false;
+const store = {
+  get(k, d){ return state[k] != null ? state[k] : d; },
+  set(k, v){ state[k] = v; dirty = true; if (canEdit) $('#saveBtn').hidden = false; }
+};
+// Save: naya data JSON block me daalo aur page publish karo (sirf owner kar sakta hai)
+function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); }
+// Photo chuno, chhota karo (600px), phir callback ko do
+function pickPhoto(cb){
+  const f = $('#file'); f.value = '';
+  f.onchange = () => {
+    const file = f.files[0]; if (!file) return;
+    const r = new FileReader();
+    r.onload = () => { const i = new Image(); i.onload = () => {
+      const s = Math.min(1, 500 / Math.max(i.width, i.height)), c = document.createElement('canvas');
+      c.width = i.width * s; c.height = i.height * s; c.getContext('2d').drawImage(i, 0, 0, c.width, c.height);
+      cb(c.toDataURL('image/jpeg', .78)); }; i.src = r.result; };
+    r.readAsDataURL(file);
+  };
+  f.click();
+}
+
+/* =========================================================
+   BACKEND (GitHub): owner ka token se changes seedha repository me commit hote hain
+   ========================================================= */
+const TK = 'vv_gh_token';
+const tok = () => { try { return localStorage.getItem(TK) || ''; } catch(e){ return ''; } };
+function ghInfo(){
+  try { const r = localStorage.getItem('vv_gh_repo'); if (r && r.includes('/')){ const q = r.split('/'); return { owner: q[0], repo: q[1] }; } } catch(e){}
+  const h = location.hostname, owner = h.split('.')[0], seg = location.pathname.split('/').filter(Boolean)[0];
+  return { owner, repo: h.endsWith('.github.io') ? (seg && seg !== 'index.html' ? seg : h) : seg };
+}
+function gh(path, opt){
+  const i = ghInfo();
+  return fetch('https://api.github.com/repos/' + i.owner + '/' + i.repo + path, Object.assign({ cache: 'no-store' }, opt, { headers: { Authorization: 'Bearer ' + tok(), Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' } }));
+}
+async function ghPut(path, b64, msg){
+  let sha; const g = await gh('/contents/' + path); if (g.ok) sha = (await g.json()).sha;
+  const body = { message: msg, content: b64 }; if (sha) body.sha = sha;
+  const r = await gh('/contents/' + path, { method: 'PUT', body: JSON.stringify(body) });
+  if (!r.ok) throw new Error('GitHub ' + r.status);
+}
+// ---- Data isi file ke andar #state block me rehta hai. Live = GitHub se is file ka latest version padhna ----
+const SA = '<script type="application/json" id="st' + 'ate">', SB = '<' + '/script>';
+async function rawIndex(){
+  const i = ghInfo(), h = { Accept: 'application/vnd.github.raw+json' }; if (tok()) h.Authorization = 'Bearer ' + tok();
+  const r = await fetch('https://api.github.com/repos/' + i.owner + '/' + i.repo + '/contents/index.html', { cache: 'no-store', headers: h });
+  if (!r.ok) throw new Error(r.status); return r.text();
+}
+const getState = h => { const a = h.indexOf(SA); return a < 0 ? null : JSON.parse(h.slice(a + SA.length, h.indexOf(SB, a))); };
+const putState = (h, json) => { const a = h.indexOf(SA) + SA.length; return h.slice(0, a) + json + h.slice(h.indexOf(SB, a)); };
+// Save: file ka latest version lo, usme naya data daalo, commit karo. Badlav turant sabko live dikhta hai.
+async function publishState(){
+  try {
+    toast('सेव हो रहा है…');
+    const cur = await rawIndex(), json = JSON.stringify(state).replace(/</g, '\\u003c');
+    await ghPut('index.html', btoa(unescape(encodeURIComponent(putState(cur, json)))), 'Update site');
+    dirty = false; cacheState(); $('#saveBtn').hidden = true; toast('सेव हो गया। अभी live है।');
+  } catch(e){ toast('सेव नहीं हो सका। Token जाँचें।'); }
+  $('#saveBtn').textContent = 'सेव और पब्लिश करें'; $('#nSend').textContent = 'सूचना भेजें';
+}
+async function loadLive(){
+  if (dirty || document.body.classList.contains('edit')) return;
+  try { const d = getState(await rawIndex()); if (d && d.vv_docs && !dirty){ state = d; cacheState(); renderAll(); } } catch(e){}
+}
+// Admin login: token ek baar daalo, is browser me yaad rahega
+async function initAdmin(t, repo){
+  if (repo) try { localStorage.setItem('vv_gh_repo', repo); } catch(e){}
+  if (t) try { localStorage.setItem(TK, t); } catch(e){}
+  if (!tok()) return false;
+  try { const r = await gh(''); if (!r.ok) throw r.status; }
+  catch(e){ try { localStorage.removeItem(TK); } catch(x){} return false; }
+  canEdit = true; $('#editBtn').hidden = false; $('#saveBtn').hidden = !dirty; renderNotes();
+  return true;
+}
+function openLogin(){ const i = ghInfo(); $('#lRepo').value = i.owner && i.repo ? i.owner + '/' + i.repo : ''; $('#lErr').textContent = ''; $('#login').hidden = false; }
+$('#adminLink').onclick = () => { if (canEdit){ try { localStorage.removeItem(TK); } catch(e){} location.reload(); } else openLogin(); };
+$('#lX').onclick = () => { $('#login').hidden = true; };
+$('#lGo').onclick = async () => {
+  const t = $('#lTok').value.trim(), rp = $('#lRepo').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\.git$/, '').replace(/\/$/, '');
+  if (!t || !rp.includes('/')) return void ($('#lErr').textContent = 'Token और repository (username/repo) दोनों भरें');
+  $('#lGo').textContent = 'जाँच रहे हैं…';
+  const ok = await initAdmin(t, rp); $('#lGo').textContent = 'Login';
+  if (ok){ $('#login').hidden = true; $('#lTok').value = ''; toast('Admin login हो गया। नीचे "पेज बदलें" दबाएँ।'); }
+  else $('#lErr').textContent = 'Login नहीं हुआ। Token या repository नाम जाँचें।';
+};
+if (location.hash === '#admin') openLogin();
+initAdmin();
+
+/* =========================================================
+   B. EDIT MODE: button se on/off
+   ========================================================= */
+$('#editBtn').onclick = () => {
+  document.body.classList.toggle('edit');
+  $('#editBtn').textContent = document.body.classList.contains('edit') ? 'बदलाव पूरा' : 'पेज बदलें';
+};
+// Edit/Save buttons sirf owner (ya editor) ko dikhao
+$('#saveBtn').onclick = () => { $('#saveBtn').textContent = 'सेव हो रहा है…'; publishState(); };
+
+
+/* =========================================================
+   C. HERO BANNER PHOTO: badlo / hatao
+   ========================================================= */
+let hero = store.get('vv_hero', null);
+function renderHero(){
+  hero = store.get('vv_hero', null);
+  const p = $('#heroPic'); p.innerHTML = '';
+  if (hero){ const i = el('img'); i.src = hero; i.alt = 'विवेक एक्यूप्रेशर क्लिनिक'; p.appendChild(i); }
+  else p.textContent = 'क्लिनिक की फोटो यहाँ लगेगी';
+}
+$('#heroChange').onclick = () => pickPhoto(d => { hero = d; store.set('vv_hero', hero); renderHero(); });
+$('#heroRemove').onclick = () => { hero = null; store.set('vv_hero', null); renderHero(); toast('बैनर फोटो हटा दी गई'); };
+renderHero();
+
+/* =========================================================
+   D. SPECIALISTS: list, add, photo change, remove
+   ========================================================= */
+let docs = store.get('vv_docs', [
+  { name: 'Dr. Ashok Kushwaha', role: 'Senior Acupressure Practitioner', phone: '6386491513', photo: null },
+  { name: 'Umarawati Devi', role: 'Holistic Health Expert', phone: '7379855344', photo: null }
+]);
+const save = () => store.set('vv_docs', docs);
+function renderDocs(){
+  docs = store.get('vv_docs', docs);
+  const g = $('#docs'); g.innerHTML = '';
+  docs.forEach((d, i) => {
+    const c = el('div', 'doc glass'), ph = el('div', 'ph');
+    if (d.photo){ const im = el('img'); im.src = d.photo; im.alt = d.name; ph.appendChild(im); }
+    else ph.textContent = d.name.replace(/^(Dr\.?\s*)/i, '').trim().charAt(0).toUpperCase();
+    c.append(ph, el('h3', '', d.name), el('p', '', d.role), el('span', 'exp', d.exp || '8+ Years of Experience'));
+    if (d.phone){ const a = el('a', 'btn main sm', 'Call ' + d.phone); a.href = 'tel:+91' + d.phone.replace(/\D/g, '').slice(-10); c.appendChild(a); }
+    const r = el('div', 'ed row'), b1 = el('button', 'btn glass sm', d.photo ? 'Change photo' : 'Add photo'), b2 = el('button', 'btn glass sm', 'Remove');
+    b1.onclick = () => pickPhoto(x => { d.photo = x; save(); renderDocs(); });
+    b2.onclick = () => { docs.splice(i, 1); save(); renderDocs(); toast('Specialist removed'); };
+    r.append(b1, b2); c.appendChild(r); g.appendChild(c);
+  });
+  // "Naya specialist jodo" card (sirf edit mode me dikhta hai)
+  const f = el('div', 'add glass');
+  const n = el('input'); n.placeholder = 'Full name';
+  const ro = el('input'); ro.placeholder = 'Role, e.g. Ayurvedic Consultant';
+  const ph = el('input'); ph.placeholder = 'Phone (10 digits)'; ph.inputMode = 'tel';
+  const ex = el('input'); ex.placeholder = 'Experience (e.g. 8+ Years)';
+  const bt = el('button', 'btn main sm', 'Add specialist');
+  let photo = null; const bp = el('button', 'btn glass sm', 'Choose photo');
+  bp.onclick = () => pickPhoto(x => { photo = x; bp.textContent = 'Photo selected'; });
+  bt.onclick = () => {
+    if (!n.value.trim()) return toast('Enter the name first');
+    docs.push({ name: n.value.trim(), role: ro.value.trim() || 'Specialist', phone: ph.value.trim(), exp: ex.value.trim(), photo }); save(); renderDocs(); toast('Specialist added');
+  };
+  f.append(n, ro, ph, ex, bp, bt); g.appendChild(f);
+}
+renderDocs();
+
+/* =========================================================
+   E. CLINIC TABS: liquid glass lens + panel badalna
+   ========================================================= */
+const tabs = $('#tabs'), lens = $('.lens', tabs);
+function placeLens(){ const b = $('button.on', tabs); lens.style.left = b.offsetLeft + 'px'; lens.style.width = b.offsetWidth + 'px'; }
+tabs.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.classList.contains('on')) return;
+  tabs.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + b.dataset.t));
+  lens.classList.add('squash'); placeLens(); setTimeout(() => lens.classList.remove('squash'), 260);
+});
+addEventListener('resize', placeLens);
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(placeLens); placeLens();
+
+/* =========================================================
+   F. SALEMPUR WEEKLY SCHEDULE: Thursday band, baaki din khule
+   ========================================================= */
+const dayNames = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+// Agar sooch na me "band / closed" likha ho (aur aaj ki tareekh us me aati ho) to schedule me bhi Closed dikhao
+const hasClose = n => /बंद|बन्द|band|clos/i.test(n.t + ' ' + n.m) && !/खुल|open/i.test(n.t + ' ' + n.m);
+function closedNotice(){
+  const d = dstr();
+  return store.get('vv_notes', []).find(n => hasClose(n) && d >= (n.d || '0000-00-00') && d <= (n.until || n.d || '9999-12-31')) || null;
+}
+function renderWeek(){
+  const now = new Date(), today = now.getDay(), hr = now.getHours() + now.getMinutes() / 60, cn = !!closedNotice(), wk = $('#week');
+  wk.innerHTML = '';
+  dayNames.forEach((n, i) => {
+    const closed = i === 4 || (i === today && cn);
+    const d = el('div', 'day' + (i === today ? ' today' : '') + (closed ? ' closed' : ''));
+    d.append(el('span', '', n), el('span', '', closed ? (i === 4 ? 'Closed' : 'Closed (सूचना)') : '10:00 AM to 5:00 PM'));
+    wk.appendChild(d);
+  });
+  const st = $('#status'), isOpen = today !== 4 && !cn && hr >= 10 && hr < 17;
+  st.classList.remove('open', 'shut'); st.classList.add(isOpen ? 'open' : 'shut');
+  $('em', st).textContent = today === 4 ? 'Closed today (Thursday)' : cn ? 'Closed today (सूचना)' : isOpen ? 'Open now, until 5:00 PM' : (hr < 10 ? 'Opens today at 10:00 AM' : (today === 3 ? 'Closed now, reopens Friday 10:00 AM' : 'Closed now, opens tomorrow at 10:00 AM'));
+}
+
+/* =========================================================
+   G. VIDEOS: pehle 2 upar, baaki "और वीडियो" me; har video ka vivaran
+   ========================================================= */
+let pend = null; // abhi chuni hui video file ka url
+function vidCard(v, i, vids){
+  const c = el('div', 'vcard glass');
+  if (v.src){ const vd = el('video'); vd.src = v.src; vd.controls = true; vd.playsInline = true; vd.preload = 'none'; c.appendChild(vd); }
+  else if (v.link && v.link.startsWith('https://')){ const w = el('div', 'vlink'), a = el('a', 'btn main sm', 'वीडियो देखें'); a.href = v.link; a.target = '_blank'; a.rel = 'noopener'; w.appendChild(a); c.appendChild(w); }
+  if (v.desc) c.appendChild(el('p', '', v.desc));
+  const r = el('div', 'ed row'), b = el('button', 'btn glass sm', 'हटाएँ');
+  b.onclick = () => { vids.splice(i, 1); store.set('vv_vids', vids); renderVids(); toast('वीडियो हटा दिया गया'); };
+  r.appendChild(b); c.appendChild(r); return c;
+}
+function renderVids(){
+  const vids = store.get('vv_vids', []), top = $('#vtop'), more = $('#vmore');
+  top.innerHTML = ''; more.innerHTML = '';
+  vids.forEach((v, i) => (i < 2 ? top : more).appendChild(vidCard(v, i, vids)));
+  $('#vmoreWrap').hidden = vids.length <= 2;
+  $('#vids').classList.toggle('empty', !vids.length);
+}
+$('#vUp').onclick = () => {
+  const f = $('#vfile'); f.value = '';
+  f.onchange = async () => {
+    const file = f.files[0]; if (!file) return;
+    if (file.size > 20 * 1024 * 1024) return toast('वीडियो 20 MB से छोटा होना चाहिए');
+    try {
+      toast('वीडियो अपलोड हो रहा है…');
+      const b64 = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = no; r.readAsDataURL(file); });
+      const path = 'media/' + Date.now() + '-' + file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+      await ghPut(path, b64, 'Add video'); pend = path; $('#vUp').textContent = 'वीडियो चुन ली गई'; toast('अब वीडियो जोड़ें दबाएँ');
+    } catch(e){ toast('अपलोड नहीं हो सका। छोटा वीडियो आज़माएँ।'); }
+  };
+  f.click();
+};
+$('#vAdd').onclick = () => {
+  const link = $('#vLink').value.trim();
+  if (!pend && !link.startsWith('https://')) return toast('पहले वीडियो फ़ाइल या लिंक चुनें');
+  const vids = store.get('vv_vids', []); vids.push({ src: pend, link, desc: $('#vDesc').value.trim() });
+  store.set('vv_vids', vids); pend = null; $('#vLink').value = ''; $('#vDesc').value = ''; $('#vUp').textContent = 'वीडियो फ़ाइल चुनें (अधिकतम 20 MB)';
+  renderVids(); toast('वीडियो जोड़ दिया गया। अब सेव और पब्लिश करें दबाएँ।');
+};
+renderVids();
+
+/* =========================================================
+   G2. बीमारियों की सूची (edit me naya naam jodo / hatao)
+   ========================================================= */
+function renderIll(){
+  const a = store.get('vv_ill', []), g = $('#chips'); g.innerHTML = '';
+  a.forEach((t, i) => {
+    const c = el('span', 'chip glass'), x = el('button', '', '×'); c.appendChild(document.createTextNode(t));
+    x.setAttribute('aria-label', 'हटाएँ'); x.onclick = () => { a.splice(i, 1); store.set('vv_ill', a); renderIll(); };
+    c.appendChild(x); g.appendChild(c);
+  });
+}
+$('#iBtn').onclick = () => { const v = $('#iIn').value.trim(); if (!v) return; const a = store.get('vv_ill', []); a.push(v); store.set('vv_ill', a); $('#iIn').value = ''; renderIll(); };
+renderIll();
+
+/* =========================================================
+   G3. NOTIFICATIONS: owner "सूचना भेजें" dabata hai, publish hote hi sabko dikhti hai
+   ========================================================= */
+const dstr = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+function noteEl(n, i, all, on, mini){
+  const c = el('div', 'note glass'); c.append(el('h3', '', n.t), el('p', '', n.m));
+  if (n.until) c.appendChild(el('small', '', 'दिनांक ' + n.until + ' तक' + (on ? '' : ' (समाप्त)')));
+  if (!mini){ const r = el('div', 'ed row'), b = el('button', 'btn glass sm', 'हटाएँ'); b.onclick = () => { all.splice(i, 1); store.set('vv_notes', all); renderNotes(); }; r.appendChild(b); c.appendChild(r); }
+  return c;
+}
+function renderNotes(){
+  const all = store.get('vv_notes', []), list = $('#nlist'), bar = $('#alert'); list.innerHTML = ''; bar.innerHTML = '';
+  let shown = 0, count = 0;
+  all.map((n, i) => [n, i]).reverse().forEach(([n, i]) => {
+    const on = !n.until || n.until >= dstr(); if (!on && !canEdit) return;
+    list.appendChild(noteEl(n, i, all, on, false)); count++;
+    if (on && shown < 2){ bar.appendChild(noteEl(n, i, all, on, true)); shown++; }
+  });
+  if (shown){ const a = el('a', 'btn glass sm', 'सभी सूचनाएँ देखें'); a.href = '#notifications'; bar.appendChild(a); }
+  bar.hidden = !shown; $('#nEmpty').hidden = count > 0; renderWeek();
+}
+$('#nSend').onclick = () => {
+  const t = $('#nTitle').value.trim(), m = $('#nMsg').value.trim();
+  if (!t || !m) return toast('शीर्षक और संदेश दोनों लिखें');
+  const a = store.get('vv_notes', []); a.push({ t, m, until: $('#nUntil').value, d: dstr() }); store.set('vv_notes', a);
+  $('#nSend').textContent = 'भेजा जा रहा है…'; publishState();
+};
+renderNotes();
+
+/* =========================================================
+   H. SPECIAL MEDICINE: dawai ki list (photo, naam, kab khana hai, matra)
+   ========================================================= */
+function renderMeds(){
+  const g = $('#meds-grid'); g.innerHTML = '';
+  const meds = store.get('vv_meds', []);
+  
+  meds.forEach((m, i) => {
+    const c = el('div', 'med glass'), p = el('div', 'mp');
+    if (m.photo){ const im = el('img'); im.src = m.photo; im.alt = m.name; p.appendChild(im); } else p.textContent = 'दवा की फोटो';
+    const dl = el('dl');
+    [['किसके लिए', m.use], ['कब खाना है', m.when], ['कितनी मात्रा', m.dose], ['सावधानी और परहेज़', m.care]].forEach(([k, v]) => {
+      if (v){ const row = el('div'); row.append(el('dt', '', k), el('dd', '', v)); dl.appendChild(row); }
+    });
+    c.append(p, el('h3', '', m.name), dl);
+    const r = el('div', 'ed row'), b1 = el('button', 'btn glass sm', 'फोटो बदलें'), b2 = el('button', 'btn glass sm', 'हटाएँ');
+    b1.onclick = () => pickPhoto(x => { m.photo = x; store.set('vv_meds', meds); renderMeds(); });
+    b2.onclick = () => { meds.splice(i, 1); store.set('vv_meds', meds); renderMeds(); toast('दवा हटा दी गई'); };
+    r.append(b1, b2); c.appendChild(r); g.appendChild(c);
+  });
+  // Nayi dawai jodne ka form (sirf edit mode me)
+  const f = el('div', 'add glass');
+  const mk = ph => { const x = el('input'); x.placeholder = ph; return x; };
+  const nm = mk('दवा का नाम'), us = mk('किसके लिए है (जैसे: पेट दर्द)'), wh = mk('कब खाना है (जैसे: सुबह खाली पेट)'), ds = mk('कितनी मात्रा (जैसे: 1 चम्मच)'), ca = mk('सावधानी और परहेज़');
+  let photo = null; const bp = el('button', 'btn glass sm', 'दवा की फोटो चुनें');
+  bp.onclick = () => pickPhoto(x => { photo = x; bp.textContent = 'फोटो चुन ली गई'; });
+  const bt = el('button', 'btn main sm', 'दवा जोड़ें');
+  bt.onclick = () => {
+    if (!nm.value.trim()) return toast('पहले दवा का नाम लिखें');
+    meds.push({ name: nm.value.trim(), use: us.value.trim(), when: wh.value.trim(), dose: ds.value.trim(), care: ca.value.trim(), photo });
+    store.set('vv_meds', meds); renderMeds(); toast('दवा जोड़ दी गई');
+  };
+  f.append(nm, us, wh, ds, ca, bp, bt); g.appendChild(f);
+}
+renderMeds();
+
+/* =========================================================
+   I. PAGE SWITCH: #medicine / #notifications par sirf wahi page, #home par wapas
+   ========================================================= */
+function renderAll(){ renderHero(); renderDocs(); renderVids(); renderIll(); renderNotes(); renderMeds(); }
+loadLive(); document.addEventListener('visibilitychange', () => { if (!document.hidden) loadLive(); });
+
+/* NAV: neeche scroll = chhupe, upar scroll ya top = dikhe */
+(function(){
+  const nv = $('#topnav'); let last = 0, tick = false;
+  addEventListener('scroll', () => { if (tick) return; tick = true; requestAnimationFrame(() => {
+    const y = Math.max(0, scrollY);
+    if (y < 80 || y < last - 4) nv.classList.remove('hide'); else if (y > last + 4) nv.classList.add('hide');
+    last = y; tick = false; }); }, { passive: true });
+})();
+
+function route(){
+  const id = { '#medicine': 'meds', '#notifications': 'notes' }[location.hash];
+  document.body.classList.toggle('sv', !!id);
+  document.querySelectorAll('section.view').forEach(x => x.classList.toggle('on', x.id === id));
+  if (id || location.hash === '#home') window.scrollTo(0, 0);
+}
+addEventListener('hashchange', route); route();
+</script></body></html>
